@@ -1,0 +1,11 @@
+[package]
+name = "clevo-fan-daemon"
+version = "0.1.0"
+edition = "2024" # Upgraded to the latest 2024 standard
+
+[dependencies]
+libc = "0.2"
+signal-hook = "0.3"
+sysinfo = "0.30"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
