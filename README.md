@@ -1,14 +1,14 @@
 
-# clevo-fan-daemon
+# clevo-fan-rustd
 
-Rust rewrite of the fan controller for Clevo laptops (right now only tested on the p650rs-g variant)
+Rust rewrite of the fan controller for Clevo laptops (right now only tested on the Clevo p650rs-g variant)
 
 ## Installation
 
 1. **Clone the repository:**
     ```bash
-    git clone https://github.com/foxxy-yonah/clevo-fan-rust.git
-    cd clevo-fan-rust/clevo-fan-daemon
+    git clone https://github.com/foxxy-yonah/clevo-fan-rustd.git
+    cd clevo-fan-rustd
     ```
 
 2. **Build the project:**
@@ -23,5 +23,4 @@ Rust rewrite of the fan controller for Clevo laptops (right now only tested on t
 
 ## TODO
 
-- [ ] Add configuration file support
 - [ ] Replace the auto mode with a json-based fan curve profile
