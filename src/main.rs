@@ -2,18 +2,18 @@ mod ec;
 
 use serde::Deserialize;
 use std::cmp::max;
-use std::fs::{self, File};
+use std::fs::{self, File, OpenOptions};
 use std::io::Read;
 use std::os::unix::fs::MetadataExt;
+use std::os::unix::io::AsRawFd;
 use std::process::{self, Command};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Arc;
 use std::thread;
 use std::time::Duration;
-use sysinfo::System;
 
-const NAME: &str = "clevo-fan-rustd";
 const CONFIG_PATH: &str = "/etc/clevo-fan.json";
+const LOCKFILE_PATH: &str = "/var/run/clevo-fand.lock";
 
 #[derive(Deserialize, Debug, Clone)]
 struct FanConfig {
@@ -53,11 +53,14 @@ fn main() {
         process::exit(1);
     }
 
-    let mut sys = System::new_all();
-    sys.refresh_processes();
+    let lockfile = OpenOptions::new()
+        .create(true)
+        .write(true)
+        .open(LOCKFILE_PATH)
+        .expect("Failed to create lockfile");
 
-    if sys.processes_by_exact_name(NAME).count() > 1 {
-        eprintln!("Error: Multiple running instances detected!");
+    if unsafe { libc::flock(lockfile.as_raw_fd(), libc::LOCK_EX | libc::LOCK_NB) } != 0 {
+        eprintln!("Error: Another instance is already running!");
         process::exit(1);
     }
 
